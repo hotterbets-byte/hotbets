@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.zip
+.vscode/
+.DS_Store
+server_output.txt

@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOTBET - Premium Sports Analytics & Live Predictions</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Floating Orbs -->
+    <div class="floating-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top glass-nav">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#home">
+                <span class="logo-text">
+                    <i class="fas fa-fire-flame-curved fire-icon"></i> 
+                    HOTBET<span class="text-danger">.pro</span>
+                </span>
+                <span class="live-badge">LIVE</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home" onclick="toggleAIChat(); return false;"><i class="fas fa-robot"></i> AI Chat</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#live-scores"><i class="fas fa-broadcast-tower"></i> Live</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#value-bets"><i class="fas fa-brain"></i> Smart Picks</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bookmakers"><i class="fas fa-gift"></i> Bonuses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#leaderboard"><i class="fas fa-trophy"></i> Leaderboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#calculator"><i class="fas fa-calculator"></i> Calculator</a></li>
+                </ul>
+                <div class="nav-cta ms-3 d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-light btn-sm" id="profileBtn" onclick="openProfile()">
+                        <i class="fas fa-user"></i> <span id="userBadgeCount">0</span>
+                    </button>
+                    <button class="btn btn-glow btn-sm" onclick="toggleAIChat()">
+                        <i class="fas fa-robot"></i> AI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="container">
+                <div class="row align-items-center min-vh-100">
+                    <div class="col-lg-7">
+                        <div class="hero-badge animate__animated animate__fadeInDown">
+                            <span class="pulse-dot"></span>
+                            #1 Sports Analytics Platform
+                        </div>
+                        <h1 class="hero-title animate__animated animate__fadeInUp">
+                            <span class="gradient-text">Win</span> With 
+                            <span class="typewriter" id="typewriter"></span>
+                            <span class="cursor">|</span>
+                        </h1>
+                        <p class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">
+                            Real-time Data | AI Analysis | 87.3% Accuracy | 24/7 Live Predictions
+                        </p>
+                        <div class="hero-stats animate__animated animate__fadeInUp animate__delay-2s">
+                            <div class="hero-stat">
+                                <span class="stat-number" data-target="15847">0</span>
+                                <span class="stat-label">Active Users</span>
+                            </div>
+                            <div class="hero-stat">
+                                <span class="stat-number" data-target="87">0</span><span class="stat-suffix">%</span>
+                                <span class="stat-label">Win Rate</span>
+                            </div>
+                            <div class="hero-stat">
+                                <span class="stat-number" data-target="2847">0</span>
+                                <span class="stat-label">Today's Bets</span>
+                            </div>
+                        </div>
+                        <div class="hero-buttons animate__animated animate__fadeInUp animate__delay-3s">
+                            <button class="btn btn-primary-glow btn-lg" onclick="scrollToSection('live-scores')">
+                                <i class="fas fa-play"></i> Watch LIVE
+                            </button>
+                            <button class="btn btn-outline-glow btn-lg" onclick="scrollToSection('calculator')">
+                                <i class="fas fa-calculator"></i> Bet Calculator
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 d-none d-lg-block">
+                        <div class="hero-visual animate__animated animate__fadeInRight animate__delay-2s">
+                            <div class="floating-card card-1">
+                                <i class="fas fa-futbol"></i>
+                                <span>Real Madrid</span>
+                                <strong class="text-success">2.15</strong>
+                            </div>
+                            <div class="floating-card card-2">
+                                <i class="fas fa-basketball"></i>
+                                <span>Lakers</span>
+                                <strong class="text-warning">1.85</strong>
+                            </div>
+                            <div class="floating-card card-3">
+                                <i class="fas fa-hockey-puck"></i>
+                                <span>Boston</span>
+                                <strong class="text-info">2.40</strong>
+                            </div>
+                            <div class="center-circle">
+                                <div class="circle-content">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>WIN</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="url(#wave-gradient)"/>
+                <defs>
+                    <linearGradient id="wave-gradient" x1="0" y1="0" x2="1440" y2="0">
+                        <stop offset="0%" stop-color="#0f0c29"/>
+                        <stop offset="50%" stop-color="#302b63"/>
+                        <stop offset="100%" stop-color="#24243e"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </section>
+
+    <!-- LIVE Scores Section -->
+    <section id="live-scores" class="py-5 section-dark">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="section-badge">
+                    <span class="live-pulse"></span> LIVE SCORES
+                </span>
+                <h2 class="section-title">
+                    <i class="fas fa-broadcast-tower text-danger"></i> Real-Time Match Data
+                </h2>
+                <p class="section-subtitle">Automatically updated every 30 seconds</p>
+            </div>
+
+            <!-- Sport Tabs -->
+            <div class="sport-tabs mb-4">
+                <button class="sport-tab active" data-sport="football">
+                    <i class="fas fa-futbol"></i> Football
+                </button>
+                <button class="sport-tab" data-sport="basketball">
+                    <i class="fas fa-basketball"></i> Basketball
+                </button>
+                <button class="sport-tab" data-sport="hockey">
+                    <i class="fas fa-hockey-puck"></i> Hockey
+                </button>
+                <button class="sport-tab" data-sport="tennis">
+                    <i class="fas fa-baseball"></i> Tennis
+                </button>
+            </div>
+
+            <!-- Live Matches Container -->
+            <div class="live-matches-container" id="liveMatchesContainer">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading LIVE data...</p>
+                </div>
+            </div>
+
+            <!-- Live Stats Bar -->
+            <div class="live-stats-bar mt-4">
+                <div class="live-stat-item">
+                    <i class="fas fa-globe-americas"></i>
+                    <span id="totalMatches">0</span> Active Matches
+                </div>
+                <div class="live-stat-item">
+                    <i class="fas fa-clock"></i>
+                    Updated: <span id="lastUpdate">--:--</span>
+                </div>
+                <div class="live-stat-item">
+                    <i class="fas fa-signal"></i>
+                    Status: <span class="status-online">Online</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SMART PREDICTIONS + VALUE BETS Section -->
+    <section id="value-bets" class="py-5 section-gradient">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="section-badge value-badge">
+                    <i class="fas fa-brain"></i> SMART PREDICTIONS
+                </span>
+                <h2 class="section-title">
+                    <i class="fas fa-magic gradient-icon"></i> AI Predictions & Value Bets
+                </h2>
+                <p class="section-subtitle">Auto-generated picks | Value bet detection | Form analysis</p>
+            </div>
+
+            <!-- Today's Best Picks Widget Row -->
+            <div class="todays-picks-row mb-5">
+                <div class="row g-4">
+                    <!-- Top 3 Value Picks -->
+                    <div class="col-lg-4">
+                        <div class="picks-widget glass-card-premium picks-value">
+                            <div class="picks-widget-header">
+                                <span class="picks-icon">🟩</span>
+                                <h5>Top 3 Value Picks</h5>
+                                <span class="picks-badge live-pulse">TODAY</span>
+                            </div>
+                            <div class="picks-widget-body" id="topValuePicks">
+                                <!-- Loaded dynamically -->
+                            </div>
+                            <div class="picks-widget-footer">
+                                <button class="btn btn-affiliate" onclick="openAffiliateLink('value')">
+                                    <i class="fas fa-external-link-alt"></i> Place Bet
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Potential Upset Alert -->
+                    <div class="col-lg-4">
+                        <div class="picks-widget glass-card-premium picks-upset">
+                            <div class="picks-widget-header">
+                                <span class="picks-icon">🟨</span>
+                                <h5>Potential Upset</h5>
+                                <span class="picks-badge warning">ALERT</span>
+                            </div>
+                            <div class="picks-widget-body" id="upsetAlerts">
+                                <!-- Loaded dynamically -->
+                            </div>
+                            <div class="picks-widget-footer">
+                                <button class="btn btn-affiliate warning" onclick="openAffiliateLink('upset')">
+                                    <i class="fas fa-bolt"></i> Risky Bet
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- High-Scoring Predictor -->
+                    <div class="col-lg-4">
+                        <div class="picks-widget glass-card-premium picks-goals">
+                            <div class="picks-icon-header">
+                                <span class="picks-icon">🟦</span>
+                                <h5>High-Scoring Games</h5>
+                                <span class="picks-badge info">OVER/UNDER</span>
+                            </div>
+                            <div class="picks-widget-body" id="highScoringPicks">
+                                <!-- Loaded dynamically -->
+                            </div>
+                            <div class="picks-widget-footer">
+                                <button class="btn btn-affiliate info" onclick="openAffiliateLink('goals')">
+                                    <i class="fas fa-futbol"></i> Over Bets
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personalized Prediction Form -->
+            <div class="personal-prediction-card glass-card-premium mb-5">
+                <div class="prediction-form-header">
+                    <h4><i class="fas fa-user-cog"></i> Personalized Prediction</h4>
+                    <span class="ai-powered-badge"><i class="fas fa-robot"></i> AI Powered</span>
+                </div>
+                <div class="prediction-form-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label">Team A</label>
+                            <input type="text" id="teamAInput" class="form-control premium-input" placeholder="e.g. Real Madrid">
+                        </div>
+                        <div class="col-md-1 text-center">
+                            <span class="vs-badge">VS</span>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Team B</label>
+                            <input type="text" id="teamBInput" class="form-control premium-input" placeholder="e.g. Barcelona">
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-primary-glow w-100" onclick="getPersonalPrediction()">
+                                <i class="fas fa-magic"></i> Analyze
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Personal Prediction Result -->
+                <div class="prediction-result" id="personalPredictionResult" style="display: none;">
+                    <div class="result-divider"></div>
+                    <div class="prediction-cards-row">
+                        <div class="pred-card winner">
+                            <div class="pred-card-icon">🏆</div>
+                            <div class="pred-card-content">
+                                <span class="pred-label">Winner</span>
+                                <span class="pred-value" id="predWinner">-</span>
+                                <div class="pred-confidence" id="predWinnerConf">
+                                    <div class="confidence-bar"><div class="confidence-fill" style="width: 0%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pred-card bets">
+                            <div class="pred-card-icon">🎯</div>
+                            <div class="pred-card-content">
+                                <span class="pred-label">Recommended Bets</span>
+                                <ul class="pred-bets-list" id="predBetsList">
+                                    <li>-</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="pred-card safety">
+                            <div class="pred-card-icon">🛡️</div>
+                            <div class="pred-card-content">
+                                <span class="pred-label">Safety Level</span>
+                                <div class="safety-stars" id="predSafety">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="safety-text" id="predSafetyText">Medium</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="prediction-cta">
+                        <button class="btn btn-affiliate-large" onclick="openAffiliateLink('personal')">
+                            <i class="fas fa-money-bill-wave"></i> Place This Bet - Get $100 Bonus!
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Value Bets Explanation -->
+            <div class="value-explanation mb-4">
+                <div class="explanation-card glass-card-premium">
+                    <div class="explanation-icon">💎</div>
+                    <div class="explanation-text">
+                        <strong>What is a Value Bet?</strong>
+                        <p>When bookmaker odds are higher than the "true" odds (average from all bookmakers), you have an edge. <span class="value-highlight">+5% edge</span> means 5% advantage over the market.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Value Bets Grid -->
+            <div class="value-bets-grid" id="valueBetsGrid">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Finding value bets...</p>
+                </div>
+            </div>
+
+            <!-- Refresh Button -->
+            <div class="text-center mt-4">
+                <button class="btn btn-outline-glow" onclick="loadValueBets()">
+                    <i class="fas fa-sync-alt"></i> Refresh Value Bets
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKMAKER OF THE DAY + BONUS COMPARISON Section -->
+    <section id="bookmakers" class="py-5 section-dark">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="section-badge bonus-badge">
+                    <i class="fas fa-gift"></i> BONUSES
+                </span>
+                <h2 class="section-title">
+                    <i class="fas fa-crown gradient-icon"></i> Today's Best Bookmaker
+                </h2>
+                <p class="section-subtitle">Exclusive bonuses | Comparison | Best odds</p>
+            </div>
+
+            <!-- Bookmaker of the Day Widget -->
+            <div class="bookmaker-spotlight mb-5">
+                <div class="spotlight-card glass-card-premium" id="bookmakerSpotlight">
+                    <div class="spotlight-badge">
+                        <i class="fas fa-star"></i> TODAY'S PICK
+                    </div>
+                    <div class="spotlight-content">
+                        <div class="spotlight-logo" id="spotlightLogo">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="spotlight-info">
+                            <h3 id="spotlightName">OlyBet</h3>
+                            <p class="spotlight-bonus" id="spotlightBonus">100% up to $100 + 50 Free Spins</p>
+                            <div class="spotlight-features">
+                                <span><i class="fas fa-check"></i> Live Streaming</span>
+                                <span><i class="fas fa-check"></i> Cash Out</span>
+                                <span><i class="fas fa-check"></i> Licensed</span>
+                            </div>
+                        </div>
+                        <div class="spotlight-cta">
+                            <div class="spotlight-urgency">
+                                <i class="fas fa-clock"></i> Offer ends: <span id="spotlightTimer">23:59:59</span>
+                            </div>
+                            <button class="btn btn-spotlight" onclick="openAffiliateLink('spotlight')">
+                                <i class="fas fa-gift"></i> CLAIM BONUS
+                            </button>
+                            <span class="new-players-only">🔥 New players only</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bonus Comparison Table -->
+            <div class="bonus-comparison glass-card-premium">
+                <div class="comparison-header">
+                    <h4><i class="fas fa-balance-scale"></i> Bonus Comparison</h4>
+                    <div class="comparison-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="sports">Sports</button>
+                        <button class="filter-btn" data-filter="casino">Casino</button>
+                    </div>
+                </div>
+                <div class="comparison-table-wrapper">
+                    <table class="bonus-table" id="bonusTable">
+                        <thead>
+                            <tr>
+                                <th>Bookmaker</th>
+                                <th>Bonus</th>
+                                <th>Min. Deposit</th>
+                                <th>Wagering (WR)</th>
+                                <th>Max Payout</th>
+                                <th>Validity</th>
+                                <th>Type</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bonusTableBody">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="comparison-footer">
+                    <p class="disclaimer-text">💡 Bonus terms may change. Always verify on bookmaker site. 18+ | Gamble responsibly</p>
+                </div>
+            </div>
+
+            <!-- Quick Bonus Cards for Mobile -->
+            <div class="mobile-bonus-cards d-lg-none mt-4" id="mobileBonusCards">
+                <!-- Mobile optimized bonus cards loaded dynamically -->
+            </div>
+
+            <!-- CRYPTO BOOKMAKERS SECTION -->
+            <div class="crypto-bookmakers mt-5" id="cryptoBookmakers">
+                <div class="crypto-header glass-card-premium">
+                    <div class="crypto-header-content">
+                        <div class="crypto-title-area">
+                            <span class="crypto-badge">
+                                <i class="fab fa-bitcoin"></i> CRYPTO FRIENDLY
+                            </span>
+                            <h3><i class="fab fa-ethereum gradient-icon"></i> Crypto & Modern Payments</h3>
+                            <p>Fast deposits, instant withdrawals, blockchain transparency</p>
+                        </div>
+                        <div class="crypto-icons">
+                            <span class="crypto-icon btc"><i class="fab fa-bitcoin"></i></span>
+                            <span class="crypto-icon eth"><i class="fab fa-ethereum"></i></span>
+                            <span class="crypto-icon usdt">₮</span>
+                            <span class="crypto-icon ltc">Ł</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crypto Bookmaker Cards -->
+                <div class="row g-4 mt-3" id="cryptoBookmakerCards">
+                    <!-- Stake.com -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="crypto-bookmaker-card glass-card-premium">
+                            <div class="crypto-card-header">
+                                <div class="crypto-bm-logo stake">STAKE</div>
+                                <div class="crypto-badges">
+                                    <span class="fast-badge"><i class="fas fa-bolt"></i> Instant</span>
+                                    <span class="crypto-only-badge"><i class="fab fa-bitcoin"></i> Crypto Only</span>
+                                </div>
+                            </div>
+                            <div class="crypto-card-body">
+                                <div class="crypto-bonus">
+                                    <span class="bonus-highlight">200% up to $1,000</span>
+                                    <span class="bonus-type">Welcome Bonus</span>
+                                </div>
+                                <div class="crypto-features">
+                                    <div class="crypto-feature">
+                                        <i class="fab fa-bitcoin"></i>
+                                        <span>BTC, ETH, LTC, DOGE, XRP, USDT</span>
+                                    </div>
+                                    <div class="crypto-feature">
+                                        <i class="fas fa-clock"></i>
+                                        <span>Instant Withdrawals</span>
+                                    </div>
+                                    <div class="crypto-feature">
+                                        <i class="fas fa-percentage"></i>
+                                        <span>No Fees</span>
+                                    </div>
+                                    <div class="crypto-feature">
+                                        <i class="fas fa-user-secret"></i>
+                                        <span>Anonymous Betting</span>
+                                    </div>
+                                </div>
+                                <div class="withdrawal-speed">
+                                    <span class="speed-label">Avg. Withdrawal</span>
+                                    <span class="speed-value"><i class="fas fa-bolt"></i> &lt; 10 min</span>
+                                </div>
+                            </div>
+                            <button class="btn-crypto-cta" onclick="openAffiliateLink('stake')">
+                                <i class="fab fa-bitcoin"></i> Bet with Crypto
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- BC.Game -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="crypto-bookmaker-card glass-card-premium">
+                            <div class="crypto-card-header">
+                                <div class="crypto-bm-logo bcgame">BC.GAME</div>
+                                <div class="crypto-badges">
+                                    <span class="fast-badge"><i class="fas fa-bolt"></i> Instant</span>
+                                    <span class="multi-crypto-badge"><i class="fas fa-coins"></i> 100+ Coins</span>
+                                </div>
+                            </div>
+                            <div class="crypto-card-body">
+                                <div class="crypto-bonus">
+                                    <span class="bonus-highlight">180% up to 20,000 USDT</span>
+                                    <span class="bonus-type">4 Deposit Bonus</span>
+                                </div>
+                                <div class="crypto-features">
+                                    <div class="crypto-feature">
+                                        <i class="fab fa-bitcoin"></i>
+                                        <span>100+ Cryptocurrencies</span>
+                                    </div>
+                                    <div class="crypto-feature">
+                                        <i class="fas fa-clock"></i>
+                                        <span>1-5 Min Withdrawals</span>
+                                    </div>
+                                    <div class="crypto-feature">
+                                        <i class="fas fa-gamepad"></i>
+                                        <span>Provably Fair Games</span>
+                                    </div>
+                                    <div class="crypto-feature">
+                                        <i class="fas fa-gift"></i>
+                                        <span>Daily Bonuses & Rakeback</span>
+                                    </div>
+                                </div>
+                                <div class="withdrawal-speed">
+                                    <span class="speed-label">Avg. Withdrawal</span>
+                                    <span class="speed-value"><i class="fas fa-bolt"></i> &lt; 5 min</span>
+                                </div>
+                            </div>
+                            <button class="btn-crypto-cta" onclick="openAffiliateLink('bcgame')">
+                                <i class="fab fa-bitcoin"></i> Bet with Crypto
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cloudbet -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="crypto-bookmaker-card glass-card-premium">
+                            <div class="crypto-card-header">
+                                <div class="crypto-bm-logo cloudbet">CLOUDBET</div>
+                                <div class="crypto-badges">
+                                    <span class="fast-badge"><i class="fas fa-bolt"></i> Fast</span>
+                                    <span class="high-odds-badge"><i class="fas fa-chart-line"></i> Best Odds</span>
+                                </div>
+                            </div>
+                            <div class="crypto-card-body">
+                                <div class="crypto-bonus">
+                                    <span class="bonus-highlight">100% up to 5 BTC</span>
+                                    <span class="bonus-type">Welcome Bonus</span>
+                                </div>
+                                <div class="crypto-features">
+                                    <div class="crypto-feature">
+                                        <i class="fab fa-bitcoin"></i>
+                                        <span>BTC, ETH, USDT, USDC</span>
+                                    </div>
+                                    <div class="crypto-feature">
+                                        <i class="fas fa-clock"></i>
+                                        <span>Same Day Withdrawal</span>
+                                    </div>
+                                    <div class="crypto-feature">
+                                        <i class="fas fa-trophy"></i>
+                                        <span>High Limits</span>
+                                    </div>
+                                    <div class="crypto-feature">
+                                        <i class="fas fa-broadcast-tower"></i>
+                                        <span>Live Streaming</span>
+                                    </div>
+                                </div>
+                                <div class="withdrawal-speed">
+                                    <span class="speed-label">Avg. Withdrawal</span>
+                                    <span class="speed-value"><i class="fas fa-clock"></i> &lt; 2 hours</span>
+                                </div>
+                            </div>
+                            <button class="btn-crypto-cta" onclick="openAffiliateLink('cloudbet')">
+                                <i class="fab fa-bitcoin"></i> Bet with Crypto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fast Withdrawal Comparison -->
+                <div class="fast-withdrawal-section mt-4">
+                    <div class="glass-card-premium p-4">
+                        <h4 class="mb-4"><i class="fas fa-rocket gradient-icon"></i> Fast Withdrawal Comparison</h4>
+                        <div class="withdrawal-comparison">
+                            <div class="withdrawal-row header-row">
+                                <span>Bookmaker</span>
+                                <span>Crypto</span>
+                                <span>E-Wallets</span>
+                                <span>Bank Transfer</span>
+                                <span>Cards</span>
+                            </div>
+                            <div class="withdrawal-row">
+                                <span class="bm-name"><i class="fab fa-bitcoin text-warning"></i> Stake</span>
+                                <span class="instant"><i class="fas fa-bolt"></i> Instant</span>
+                                <span class="na">-</span>
+                                <span class="na">-</span>
+                                <span class="na">-</span>
+                            </div>
+                            <div class="withdrawal-row">
+                                <span class="bm-name"><i class="fab fa-bitcoin text-warning"></i> BC.Game</span>
+                                <span class="instant"><i class="fas fa-bolt"></i> 1-5 min</span>
+                                <span class="na">-</span>
+                                <span class="na">-</span>
+                                <span class="na">-</span>
+                            </div>
+                            <div class="withdrawal-row">
+                                <span class="bm-name"><i class="fab fa-bitcoin text-warning"></i> Cloudbet</span>
+                                <span class="fast"><i class="fas fa-clock"></i> &lt;2h</span>
+                                <span class="na">-</span>
+                                <span class="na">-</span>
+                                <span class="na">-</span>
+                            </div>
+                            <div class="withdrawal-row">
+                                <span class="bm-name"><i class="fas fa-futbol text-primary"></i> Bet365</span>
+                                <span class="na">-</span>
+                                <span class="fast"><i class="fas fa-clock"></i> 4-24h</span>
+                                <span class="slow"><i class="fas fa-hourglass"></i> 1-5 days</span>
+                                <span class="slow"><i class="fas fa-hourglass"></i> 1-5 days</span>
+                            </div>
+                            <div class="withdrawal-row">
+                                <span class="bm-name"><i class="fas fa-futbol text-success"></i> OlyBet</span>
+                                <span class="na">-</span>
+                                <span class="fast"><i class="fas fa-clock"></i> 0-24h</span>
+                                <span class="slow"><i class="fas fa-hourglass"></i> 1-3 days</span>
+                                <span class="slow"><i class="fas fa-hourglass"></i> 1-3 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOCKCHAIN VERIFIED PREDICTIONS -->
+            <div class="blockchain-section mt-5" id="blockchainPredictions">
+                <div class="glass-card-premium">
+                    <div class="blockchain-header">
+                        <div class="blockchain-title">
+                            <span class="blockchain-badge">
+                                <i class="fas fa-link"></i> BLOCKCHAIN VERIFIED
+                            </span>
+                            <h3><i class="fas fa-shield-alt gradient-icon"></i> Transparent Predictions</h3>
+                            <p>All predictions timestamped on blockchain for full transparency</p>
+                        </div>
+                        <div class="blockchain-network">
+                            <span class="network-badge"><i class="fab fa-ethereum"></i> Polygon Network</span>
+                        </div>
+                    </div>
+
+                    <div class="verified-predictions mt-4">
+                        <div class="row g-3">
+                            <!-- Verified Prediction 1 -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="verified-prediction-card">
+                                    <div class="vp-header">
+                                        <span class="vp-status won"><i class="fas fa-check-circle"></i> WON</span>
+                                        <span class="vp-hash" title="Transaction Hash">
+                                            <i class="fas fa-link"></i> 0x7a3f...8b2c
+                                        </span>
+                                    </div>
+                                    <div class="vp-body">
+                                        <div class="vp-match">Real Madrid vs Barcelona</div>
+                                        <div class="vp-pick">Real Madrid Win @ 2.15</div>
+                                        <div class="vp-timestamp">
+                                            <i class="fas fa-clock"></i> Dec 11, 2025 - 18:30 UTC
+                                        </div>
+                                    </div>
+                                    <a href="#" class="vp-verify-link">
+                                        <i class="fas fa-external-link-alt"></i> Verify on PolygonScan
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Verified Prediction 2 -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="verified-prediction-card">
+                                    <div class="vp-header">
+                                        <span class="vp-status won"><i class="fas fa-check-circle"></i> WON</span>
+                                        <span class="vp-hash" title="Transaction Hash">
+                                            <i class="fas fa-link"></i> 0x3c8e...5d1a
+                                        </span>
+                                    </div>
+                                    <div class="vp-body">
+                                        <div class="vp-match">Lakers vs Celtics</div>
+                                        <div class="vp-pick">Over 220.5 Points @ 1.90</div>
+                                        <div class="vp-timestamp">
+                                            <i class="fas fa-clock"></i> Dec 11, 2025 - 02:00 UTC
+                                        </div>
+                                    </div>
+                                    <a href="#" class="vp-verify-link">
+                                        <i class="fas fa-external-link-alt"></i> Verify on PolygonScan
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Verified Prediction 3 -->
+                            <div class="col-lg-4 col-md-6">
+                                <div class="verified-prediction-card">
+                                    <div class="vp-header">
+                                        <span class="vp-status lost"><i class="fas fa-times-circle"></i> LOST</span>
+                                        <span class="vp-hash" title="Transaction Hash">
+                                            <i class="fas fa-link"></i> 0x9f2d...1e4c
+                                        </span>
+                                    </div>
+                                    <div class="vp-body">
+                                        <div class="vp-match">Arsenal vs Chelsea</div>
+                                        <div class="vp-pick">Both Teams to Score @ 1.72</div>
+                                        <div class="vp-timestamp">
+                                            <i class="fas fa-clock"></i> Dec 10, 2025 - 20:00 UTC
+                                        </div>
+                                    </div>
+                                    <a href="#" class="vp-verify-link">
+                                        <i class="fas fa-external-link-alt"></i> Verify on PolygonScan
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Blockchain Stats -->
+                        <div class="blockchain-stats mt-4">
+                            <div class="row text-center">
+                                <div class="col-3">
+                                    <div class="bc-stat">
+                                        <span class="bc-stat-value">1,247</span>
+                                        <span class="bc-stat-label">Verified Predictions</span>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="bc-stat">
+                                        <span class="bc-stat-value">68.4%</span>
+                                        <span class="bc-stat-label">Win Rate</span>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="bc-stat">
+                                        <span class="bc-stat-value">+$12,840</span>
+                                        <span class="bc-stat-label">Total Profit (100u)</span>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="bc-stat">
+                                        <span class="bc-stat-value">Polygon</span>
+                                        <span class="bc-stat-label">Network</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="blockchain-cta mt-4 text-center">
+                        <button class="btn btn-blockchain">
+                            <i class="fas fa-link"></i> View All Verified Predictions
+                        </button>
+                        <p class="mt-2 text-muted small">
+                            <i class="fas fa-info-circle"></i> Predictions are hashed and timestamped on Polygon before matches start
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERBOARD & GAMIFICATION Section -->
+    <section id="leaderboard" class="py-5 section-gradient">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="section-badge game-badge">
+                    <i class="fas fa-trophy"></i> PREDICTION LEAGUE
+                </span>
+                <h2 class="section-title">
+                    <i class="fas fa-crown gradient-icon"></i> Top Predictors
+                </h2>
+                <p class="section-subtitle">Compete with others | Collect badges | Become #1</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Leaderboard -->
+                <div class="col-lg-7">
+                    <div class="leaderboard-card glass-card-premium">
+                        <div class="leaderboard-header">
+                            <h4><i class="fas fa-list-ol"></i> This Month's Leaders</h4>
+                        </div>
+                        <div class="leaderboard-table" id="leaderboardTable">
+                            <div class="loading-spinner">
+                                <div class="spinner"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badges & Your Stats -->
+                <div class="col-lg-5">
+                    <!-- AI Stats Card -->
+                    <div class="ai-stats-card glass-card-premium mb-4">
+                        <div class="ai-stats-header">
+                            <h4><i class="fas fa-robot"></i> AI Statistics</h4>
+                            <span class="ai-badge-live">LIVE</span>
+                        </div>
+                        <div class="ai-stats-body" id="aiStatsBody">
+                            <div class="ai-stat-row">
+                                <span class="ai-stat-label">Weekly Accuracy</span>
+                                <span class="ai-stat-value" id="aiWeeklyAcc">68.5%</span>
+                            </div>
+                            <div class="ai-stat-row">
+                                <span class="ai-stat-label">Monthly Accuracy</span>
+                                <span class="ai-stat-value" id="aiMonthlyAcc">71.2%</span>
+                            </div>
+                            <div class="ai-stat-row">
+                                <span class="ai-stat-label">Total Predictions</span>
+                                <span class="ai-stat-value" id="aiTotalPreds">2,847</span>
+                            </div>
+                            <div class="ai-stat-row">
+                                <span class="ai-stat-label">Top Sport</span>
+                                <span class="ai-stat-value" id="aiTopSport">Football (74%)</span>
+                            </div>
+                            <div class="ai-profit-indicator">
+                                <span class="profit-label">Last Week Profit</span>
+                                <span class="profit-value positive" id="aiWeekProfit">+$287</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Available Badges -->
+                    <div class="badges-card glass-card-premium">
+                        <div class="badges-header">
+                            <h4><i class="fas fa-medal"></i> Badges</h4>
+                        </div>
+                        <div class="badges-showcase" id="badgesShowcase">
+                            <!-- Badges loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Your Predictions -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="my-predictions-card glass-card-premium">
+                        <div class="predictions-header">
+                            <h4><i class="fas fa-history"></i> Your Recent Predictions</h4>
+                            <span class="predictions-count" id="myPredictionsCount">0 predictions</span>
+                        </div>
+                        <div class="my-predictions-list" id="myPredictionsList">
+                            <p class="text-muted text-center py-4">You haven't made any predictions yet. Use AI chat or bet on matches!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BET CALCULATOR -->
+    <section id="calculator" class="py-5 section-dark">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="section-badge premium-badge">
+                    <i class="fas fa-crown"></i> PREMIUM TOOL
+                </span>
+                <h2 class="section-title">
+                    <i class="fas fa-calculator gradient-icon"></i> Smart Bet Calculator
+                </h2>
+                <p class="section-subtitle">Professional tool for bet analysis and profit calculation</p>
+            </div>
+
+            <div class="calculator-container">
+                <div class="row g-4">
+                    <!-- Calculator Input -->
+                    <div class="col-lg-5">
+                        <div class="calc-card glass-card-premium">
+                            <div class="calc-header">
+                                <h4><i class="fas fa-sliders-h"></i> Input Parameters</h4>
+                            </div>
+                            <div class="calc-body">
+                                <div class="calc-input-group">
+                                    <label>Stake Amount ($)</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-dollar-sign"></i>
+                                        <input type="number" id="betAmount" class="calc-input" value="100" min="1">
+                                    </div>
+                                    <div class="quick-amounts">
+                                        <button onclick="setAmount(10)">$10</button>
+                                        <button onclick="setAmount(25)">$25</button>
+                                        <button onclick="setAmount(50)">$50</button>
+                                        <button onclick="setAmount(100)">$100</button>
+                                        <button onclick="setAmount(250)">$250</button>
+                                    </div>
+                                </div>
+
+                                <div class="calc-input-group">
+                                    <label>Odds</label>
+                                    <div class="input-with-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                        <input type="number" id="odds" class="calc-input" value="1.85" step="0.01" min="1.01">
+                                    </div>
+                                    <input type="range" id="oddsSlider" class="odds-slider" min="1.1" max="10" step="0.05" value="1.85">
+                                </div>
+
+                                <div class="calc-input-group">
+                                    <label>Bet Type</label>
+                                    <div class="bet-type-selector">
+                                        <button class="bet-type active" data-type="single">Single</button>
+                                        <button class="bet-type" data-type="accumulator">Accumulator</button>
+                                        <button class="bet-type" data-type="system">System</button>
+                                    </div>
+                                </div>
+
+                                <!-- Accumulator Odds (hidden by default) -->
+                                <div id="accumulatorOdds" class="accumulator-section" style="display: none;">
+                                    <label>Accumulator Odds</label>
+                                    <div class="acc-odds-list" id="accOddsList">
+                                        <div class="acc-odd-item">
+                                            <input type="number" class="acc-odd" value="1.50" step="0.01">
+                                            <button class="remove-odd"><i class="fas fa-times"></i></button>
+                                        </div>
+                                    </div>
+                                    <button class="add-odd-btn" onclick="addAccumulatorOdd()">
+                                        <i class="fas fa-plus"></i> Add Odds
+                                    </button>
+                                </div>
+
+                                <button class="calculate-btn" onclick="calculateBet()">
+                                    <i class="fas fa-calculator"></i> Calculate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Results -->
+                    <div class="col-lg-7">
+                        <div class="calc-results glass-card-premium">
+                            <div class="results-header">
+                                <h4><i class="fas fa-chart-pie"></i> Results</h4>
+                                <span class="result-badge" id="resultBadge">Calculated</span>
+                            </div>
+                            <div class="results-body">
+                                <div class="result-main">
+                                    <div class="result-item potential-win">
+                                        <div class="result-icon">
+                                            <i class="fas fa-trophy"></i>
+                                        </div>
+                                        <div class="result-info">
+                                            <span class="result-label">Potential Win</span>
+                                            <span class="result-value" id="potentialWin">$185.00</span>
+                                        </div>
+                                    </div>
+                                    <div class="result-item net-profit">
+                                        <div class="result-icon">
+                                            <i class="fas fa-coins"></i>
+                                        </div>
+                                        <div class="result-info">
+                                            <span class="result-label">Net Profit</span>
+                                            <span class="result-value" id="netProfit">+$85.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="result-details">
+                                    <div class="detail-row">
+                                        <span>Implied Probability</span>
+                                        <span id="impliedProb">54.05%</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span>ROI</span>
+                                        <span id="roi">85.00%</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span>Edge vs Fair Odds</span>
+                                        <span id="edge">+2.3%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Risk Meter -->
+                                <div class="risk-meter">
+                                    <label>Risk Level</label>
+                                    <div class="risk-bar">
+                                        <div class="risk-fill" id="riskFill" style="width: 35%"></div>
+                                        <div class="risk-markers">
+                                            <span>Low</span>
+                                            <span>Medium</span>
+                                            <span>High</span>
+                                        </div>
+                                    </div>
+                                    <span class="risk-label" id="riskLabel">Medium Risk</span>
+                                </div>
+
+                                <!-- Profit Chart -->
+                                <div class="profit-chart-container">
+                                    <canvas id="profitChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kelly Criterion Calculator -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="kelly-calculator glass-card-premium">
+                            <div class="kelly-header">
+                                <h4><i class="fas fa-brain"></i> Kelly Criterion Calculator</h4>
+                                <span class="info-tooltip" data-tooltip="Kelly Criterion helps determine optimal bet size">
+                                    <i class="fas fa-info-circle"></i>
+                                </span>
+                            </div>
+                            <div class="kelly-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-3">
+                                        <div class="kelly-input">
+                                            <label>Your Bankroll ($)</label>
+                                            <input type="number" id="bankroll" class="calc-input" value="1000">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="kelly-input">
+                                            <label>Your Win % Estimate</label>
+                                            <input type="number" id="winProb" class="calc-input" value="55" max="100">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="kelly-input">
+                                            <label>Odds</label>
+                                            <input type="number" id="kellyOdds" class="calc-input" value="1.85" step="0.01">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="kelly-result">
+                                            <span class="kelly-label">Optimal Stake</span>
+                                            <span class="kelly-value" id="kellyBet">$58.82</span>
+                                            <span class="kelly-percent" id="kellyPercent">(5.88%)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Predictions Section -->
+    <section id="predictions" class="py-5 section-gradient">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <span class="section-badge ai-badge">
+                    <i class="fas fa-robot"></i> AI POWERED
+                </span>
+                <h2 class="section-title">
+                    <i class="fas fa-brain gradient-icon"></i> AI Predictions
+                </h2>
+                <p class="section-subtitle">Machine learning algorithms analyze 1000+ data points</p>
+            </div>
+
+            <div class="predictions-grid" id="predictionsGrid">
+                <!-- Predictions will be loaded dynamically -->
+            </div>
+
+            <!-- AI Confidence Meter -->
+            <div class="ai-confidence-section mt-5">
+                <div class="confidence-card glass-card-premium">
+                    <h4><i class="fas fa-microchip"></i> AI System Statistics</h4>
+                    <div class="ai-stats-grid">
+                        <div class="ai-stat">
+                            <div class="ai-stat-circle">
+                                <svg viewBox="0 0 36 36" class="circular-chart">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <path class="circle" stroke-dasharray="87, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <text x="18" y="20.5" class="percentage">87%</text>
+                                </svg>
+                            </div>
+                            <span>Accuracy</span>
+                        </div>
+                        <div class="ai-stat">
+                            <div class="ai-stat-circle">
+                                <svg viewBox="0 0 36 36" class="circular-chart green">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <path class="circle" stroke-dasharray="92, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <text x="18" y="20.5" class="percentage">92%</text>
+                                </svg>
+                            </div>
+                            <span>Uptime</span>
+                        </div>
+                        <div class="ai-stat">
+                            <div class="ai-stat-circle">
+                                <svg viewBox="0 0 36 36" class="circular-chart blue">
+                                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <path class="circle" stroke-dasharray="78, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    <text x="18" y="20.5" class="percentage">78%</text>
+                                </svg>
+                            </div>
+                            <span>Today</span>
+                        </div>
+                        <div class="ai-stat">
+                            <div class="ai-stat-number">
+                                <span class="big-number">2,847</span>
+                            </div>
+                            <span>Analyzed Matches</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="premium-footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 0L60 15C120 30 240 60 360 75C480 90 600 90 720 82.5C840 75 960 60 1080 52.5C1200 45 1320 45 1380 45L1440 45V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#0a0a1a"/>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand">
+                        <h3><i class="fas fa-fire-flame-curved text-danger"></i> HOTBET<span class="text-danger">.pro</span></h3>
+                        <p>Leading sports analytics and predictions platform powered by AI technology.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fab fa-discord"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Navigation</h5>
+                    <ul>
+                        <li><a href="#live-scores">Live Scores</a></li>
+                        <li><a href="#predictions">Predictions</a></li>
+                        <li><a href="#calculator">Calculator</a></li>
+                        <li><a href="#bookmakers">Bonuses</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4 mb-4">
+                    <h5>Newsletter</h5>
+                    <p>Get the best predictions in your inbox</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HOTBET.pro - All rights reserved</p>
+                <p class="disclaimer">⚠️ Gamble responsibly. 18+ | Gambling can be addictive</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- AI Chat is accessible from top navigation buttons -->
+
+    <!-- AI Chat Modal -->
+    <div class="ai-chat-container" id="aiChatContainer">
+        <div class="ai-chat-header">
+            <div class="ai-chat-title">
+                <div class="ai-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h5>HOTBET AI</h5>
+                    <span class="ai-status"><span class="status-dot"></span> Online</span>
+                </div>
+            </div>
+            <button class="ai-chat-close" onclick="toggleAIChat()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="ai-chat-messages" id="aiChatMessages">
+            <div class="ai-message bot">
+                <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                <div class="message-content">
+                    <p>👋 Hey! I'm <strong>HOTBET AI</strong> - your personal sports analyst!</p>
+                    <p>Ask me about any match and I'll give you predictions with win probability and best odds.</p>
+                    <div class="quick-prompts">
+                        <button onclick="sendQuickPrompt('What bet would you recommend today?')">🎯 Today's Pick</button>
+                        <button onclick="sendQuickPrompt('Show me value bets')">💎 Value Bets</button>
+                        <button onclick="sendQuickPrompt('My budget is $50, low risk')">💰 Personalized</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="ai-chat-input">
+            <div class="chat-context">
+                <select id="chatBudget" class="chat-select">
+                    <option value="">Budget</option>
+                    <option value="20">$20</option>
+                    <option value="50">$50</option>
+                    <option value="100">$100</option>
+                    <option value="250">$250</option>
+                </select>
+                <select id="chatRisk" class="chat-select">
+                    <option value="medium">Medium risk</option>
+                    <option value="low">Low risk</option>
+                    <option value="high">High risk</option>
+                </select>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="aiChatInput" placeholder="Ask about any match..." onkeypress="handleChatKeypress(event)">
+                <button onclick="sendAIMessage()" id="sendChatBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-content glass-card-premium">
+            <button class="profile-close" onclick="closeProfile()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <input type="text" id="usernameInput" class="username-input" placeholder="Your username..." maxlength="20">
+                <button class="save-username" onclick="saveUsername()"><i class="fas fa-check"></i></button>
+            </div>
+            <div class="profile-stats" id="profileStats">
+                <div class="stat-card">
+                    <span class="stat-icon">🎯</span>
+                    <span class="stat-value" id="statTotalBets">0</span>
+                    <span class="stat-label">Bets</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🏆</span>
+                    <span class="stat-value" id="statWins">0</span>
+                    <span class="stat-label">Wins</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🔥</span>
+                    <span class="stat-value" id="statStreak">0</span>
+                    <span class="stat-label">Streak</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">💰</span>
+                    <span class="stat-value" id="statProfit">$0</span>
+                    <span class="stat-label">Profit</span>
+                </div>
+            </div>
+            <div class="profile-badges">
+                <h5><i class="fas fa-medal"></i> Your Badges</h5>
+                <div class="badges-grid" id="userBadges">
+                    <div class="badge-item locked">
+                        <span class="badge-icon">🎯</span>
+                        <span class="badge-name">First Bet</span>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-rank">
+                <h5><i class="fas fa-chart-line"></i> Your Rank</h5>
+                <div class="rank-display" id="userRank">
+                    <span class="rank-number">#--</span>
+                    <span class="rank-label">Leaderboard</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Badge Notification -->
+    <div class="badge-notification" id="badgeNotification">
+        <div class="badge-notif-content">
+            <span class="badge-notif-icon">🏆</span>
+            <div class="badge-notif-text">
+                <strong>New Badge!</strong>
+                <span id="badgeNotifName"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
